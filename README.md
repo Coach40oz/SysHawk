@@ -99,11 +99,15 @@ Performs a comprehensive system scan with full event log analysis.
 ```
 Faster execution with reduced event log analysis scope.
 
-### Export to JSON (CURRENTLY WORKING)
+### Export to JSON
 ```powershell
 .\SysHawk.ps1 -ExportJson
 ```
 Saves scan results to a timestamped JSON file for integration with external tools.
+Use `-ExportPath` to choose the output directory (defaults to the current directory):
+```powershell
+.\SysHawk.ps1 -ExportJson -ExportPath "C:\Reports"
+```
 
 ### Combined Options
 ```powershell
@@ -263,10 +267,11 @@ SOFTWARE.
 
 **Ulises Paiz**
 - **LinkedIn**: [https://www.linkedin.com/in/ulises-paiz/](https://www.linkedin.com/in/ulises-paiz/)
-- **Version**: 1.4
+- **Version**: 1.5
 
 ## 🏷️ Version History
 
+- **v1.5** - Fixed -QuickScan/-ExportJson parameter handling, PowerShell 7 support via CIM, dashboard color fixes, added -ExportPath and elevation detection
 - **v1.4** - Enhanced network intelligence, improved error handling, ASCII compatibility mode
 - **v1.3** - Added health dashboard, critical alerts, progress bars
 - **v1.2** - Implemented JSON export, quick scan mode
